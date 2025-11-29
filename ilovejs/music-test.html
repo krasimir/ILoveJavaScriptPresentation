@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>I ❤️ JavaScript</title>
+  <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/prism.css" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/dark.css" />
+  <script src="assets/js/prism.js"></script>
+  <script src="assets/js/gsap.min.js"></script>
+  <script src="assets/js/typewriter.js"></script>
+  <script src="assets/js/helpers.js"></script>
+  <script src="assets/js/slides.js"></script>
+  <script src="assets/js/music.js"></script>
+  <style>
+    .sound-check {
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .sound-check:hover {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="dark" style="background:#f7df2b;color:#000;">
+  <div class="center sound-check">
+    <div>
+      <div class="buttons">
+        <button id="start">🔊 Sounds check!</button>
+        <button id="stop" class="hidden">❌ Stop</button>
+      </div>
+      <label>
+        <input type="checkbox" /> Loop me
+      </label> 
+    </div>
+  </div>
+  <script>
+    let loop = false;
+    let interval = null;
+    function playSound() {
+      $s.evaluate(`
+        setcpm(22)
+        stack(
+          note("<e5 c5 b4@2 - c5 - - e5 a5@2 - - a5@2 b4 - c5>").fast(8).s("piano")
+        )
+      `, false).then(() => {
+        $s.start();
+        if (!loop) {
+          clearInterval(interval);
+          interval = setTimeout(() => {
+            $s.stop();
+          }, 1000)
+        }
+      });
+      if (loop) {
+        document.querySelector("#start").classList.add("hidden");
+        document.querySelector("#stop").classList.remove("hidden");
+      } else {
+        document.querySelector("#start").classList.remove("hidden");
+        document.querySelector("#stop").classList.add("hidden");
+      }
+    }
+    function stopSound() {
+      $s.stop();
+      clearTimeout(interval);
+      document.querySelector("#start").classList.remove("hidden");
+      document.querySelector("#stop").classList.add("hidden");
+    }
+    document.querySelector("#start").addEventListener('click', (e) => {
+      playSound();
+    })
+    document.querySelector("#stop").addEventListener('click', (e) => {
+      stopSound();
+    })
+    document.querySelector("input").addEventListener('change', (e) => {
+      loop = e.target.checked;
+      if (loop) {
+        playSound();
+      } else {
+        stopSound();
+      }
+    })
+  </script>
+</body>
+</html>

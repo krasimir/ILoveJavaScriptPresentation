@@ -1,0 +1,65 @@
+body.dark {
+  background: #000;
+  color: #fff;
+}
+body.dark .theme-switcher img {
+  filter: invert(1) sepia(1) saturate(5) hue-rotate(180deg);
+}
+body.dark section img {
+  filter: invert(1) sepia(1) saturate(5) hue-rotate(180deg);
+}
+body.dark section.no-dark img {
+  filter: none;
+}
+body.dark img.no-dark {
+  filter: none;
+}
+body.dark code[class*=language-], body.dark pre[class*=language-] {
+  color: #fff;
+  text-shadow: none;
+}
+body.dark .language-css .token.string,
+body.dark .style .token.string,
+body.dark .token.entity,
+body.dark .token.operator,
+body.dark .token.url {
+  background: none;
+}
+body.dark .token.class-name,
+body.dark .token.function,
+body.dark .token.boolean,
+body.dark .token.constant,
+body.dark .token.deleted,
+body.dark .token.number,
+body.dark .token.property,
+body.dark .token.symbol,
+body.dark .token.tag {
+  color: #e0adb7;
+}
+body.dark .token.important,
+body.dark .token.regex,
+body.dark .token.variable,
+body.dark .token.operator,
+body.dark .token.keyword {
+  color: #efd3a2;
+}
+body.dark .token.attr-name,
+body.dark .token.builtin,
+body.dark .token.char,
+body.dark .token.inserted,
+body.dark .token.selector,
+body.dark .token.comment,
+body.dark .token.string {
+  color: #a9b394;
+}
+body.dark .line-highlight {
+  border-top: solid 2px #fff;
+	border-bottom: solid 2px #fff;
+	border-left: solid 6px #fff;
+}
+body.dark a {
+  color: #fff;
+}
+body.dark #overlay-image {
+  background: #000;
+}

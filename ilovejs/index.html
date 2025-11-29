@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>I ❤️ JavaScript</title>
+  <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/prism.css" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/dark.css" />
+  <script src="assets/js/simpre.js"></script>
+  <script src="assets/js/prism.js"></script>
+  <script src="assets/js/gsap.min.js"></script>
+  <script src="assets/js/typewriter.js"></script>
+  <script src="assets/js/helpers.js"></script>
+  <script src="assets/js/slides.js"></script>
+</head>
+<body class="dark">
+
+  <section class="no-dark">
+    <img src="assets//imgs/state_of_js.png" />
+    <iframe src="/slides/ilovejs/music-test.html" frameborder="0" noborder width="330" height="130" style="position:absolute;bottom:4rem;right:2rem;background:#f7df2b;"></iframe>
+  </section>
+
+  <section data-onenter="typeOnEnter" data-onchange="typeOnChange" data-slides="INTRO">
+    <div class="typein-wrapper"></div>
+  </section>
+
+  <section data-onenter="typeOnEnter" data-onchange="typeOnChange" data-slides="COERCION">
+    <div class="typein-wrapper"></div>
+  </section>
+
+  <section>
+    <div style="max-width:400px;padding: 3rem;">
+      <h1 style="text-align:left;padding: 0 0 1rem 0;"><em>Type coercion</em></h1>
+      <p style="text-align:left;">
+        <table>
+          <thead>
+            <tr>
+              <th style="font-size:0.8rem;opacity:0.5;width:200px;text-align: left;">left operand</th>
+              <th style="font-size:0.8rem;opacity:0.5;width:200px;text-align: left;">right operand</th>
+              <th style="font-size:0.8rem;opacity:0.5;width:600px;text-align: left;">reality</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>string</td>
+              <td>string</td>
+              <td>string == string</td>
+            </tr>
+            <tr>
+              <td>number</td>
+              <td>number</td>
+              <td>number == number</td>
+            </tr>
+            <tr>
+              <td>boolean</td>
+              <td>boolean</td>
+              <td>boolean == boolean</td>
+            </tr>
+            <tr>
+              <td><span class="keyword">string</span></td>
+              <td>number</td>
+              <td><span class="keyword">number</span> == number</td>
+            </tr>
+            <tr>
+              <td>number</td>
+              <td><span class="keyword">string</span></td>
+              <td>number == <span class="keyword">number</span></td>
+            </tr>
+            <tr>
+              <td><span class="keyword">boolean</span></td>
+              <td>(anything)</td>
+              <td><span class="keyword">number</span> == (anything)</td>
+            </tr>
+            <tr>
+              <td><span class="keyword">object</span></td>
+              <td>string</td>
+              <td>
+                <span style="display:flex;gap:0.2rem;align-items: center;">
+                  <span class="keyword" style="font-size:0.6rem;line-height: 0.7rem;">to primitive using<br />toString() or valueOf()</span>
+                  <span>== string</span>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <td><span class="keyword">object</span></td>
+              <td>number</td>
+              <td>
+                <span style="display:flex;gap:0.2rem;align-items: center;">
+                  <span class="keyword" style="font-size:0.6rem;line-height: 0.7rem;">to primitive using<br />toString() or valueOf()</span>
+                  <span>== number</span>
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <td>.</td>
+            </tr>
+            <tr>
+              <td>.</td>
+            </tr>
+            <tr>
+              <td>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </p>
+    </div>
+  </section>
+  
+  <!-- 4 -->
+  <section data-onenter="typeOnEnter" data-onchange="typeOnChange" data-slides="NOTANUMBER">
+    <div class="typein-wrapper"></div>
+  </section>
+
+  <!-- 5 -->
+  <section data-onenter="typeOnEnter" data-onchange="typeOnChange" data-slides="ARITMETIC">
+    <div class="typein-wrapper"></div>
+  </section>
+  
+  <!-- 6 -->
+  <section data-onenter="typeOnEnter" data-onchange="typeOnChange" data-slides="CONSTRUCTORS">
+    <div class="typein-wrapper"></div>
+  </section>
+  
+  <!-- 7 -->
+  <section data-onenter="typeOnEnter" data-onchange="typeOnChange" data-slides="EMOJIS">
+    <div class="typein-wrapper"></div>
+  </section>
+
+  <!-- 8 -->
+  <section data-onenter="typeOnEnter" data-onchange="typeOnChange" data-slides="APIS">
+    <div class="typein-wrapper"></div>
+  </section>
+
+  <!-- 9 -->
+  <section data-onenter="typeOnEnter" data-onchange="typeOnChange" data-slides="FISH">
+    <div class="typein-wrapper"></div>
+  </section>
+
+  <!-- 10 -->
+  <section data-onenter="onFishing">
+    <div class="center" style="width: 800px; height: 400px;">
+      <div>
+        <div class="buttons">
+          <button class="start-fishing" data-where="hash">🐠 Go, fishing ...</button>
+          <button class="stop-fishing hidden" data-where="hash">❌ Stop</button>
+        </div> 
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 -->
+  <section data-onenter="onFishing">
+    <div class="center" style="width: 800px; height: 400px;">
+      <div>
+        <div class="buttons">
+          <button class="start-fishing" data-where="title">🐠 Go, fishing ... (again)</button>
+          <button class="stop-fishing hidden" data-where="title">❌ Stop</button>
+        </div> 
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 -->
+  <section>
+    <div id="music-container">
+      <iframe src="/slides/ilovejs/music.html" frameborder="0" noborder width="900" height="600" style="width:100%;"></iframe>
+    </div>
+  </section>
+
+  <!-- 13 -->
+  <section>
+    <h1>; ,</h1>
+  </section>
+
+  <!-- 14 -->
+  <section data-onenter="typeOnEnter" data-onchange="typeOnChange" data-slides="SEMICOLONS_COMMA">
+    <div class="typein-wrapper"></div>
+  </section>
+  
+  <!-- 15 -->
+  <section data-onenter="typeOnEnter" data-onchange="typeOnChange" data-slides="JSFUCK">
+    <div class="typein-wrapper"></div>
+  </section>
+  
+  <!-- 16 -->
+  <section data-onenter="typeOnEnter" data-onchange="typeOnChange" data-slides="ACCENT">
+    <div class="typein-wrapper"></div>
+  </section>
+
+  <!-- 17 -->
+  <section>
+    <h1>⚠️ Security</h1>
+  </section>
+
+  <!-- 18 -->
+  <section data-onenter="typeOnEnter" data-onchange="typeOnChange" data-slides="SECURITY">
+    <div class="typein-wrapper"></div>
+  </section>
+
+  <!-- 19 ---------------------------------------------------------------------- obfuscation -->
+  <section>
+    <div style="padding:4rem">
+      <h1>😵‍💫🥴😖</h1>
+      <p style="text-align: left;">Transpilation, Compilation, Downleveling, Polyfilling,<br />Shimming, Type stripping, Macro expansion,<br />Constant folding, Dead code dropping, Bundling,<br />Tree-shaking, Code splitting, Chunking,<br />Inlining small modules, Module format conversion,<br />Prebundling, Minification, Property mangling,<br />Scope hoisting, Environment variable inlining,<br />Pure function lifting, Obfuscation,<br />Source map generation, Secret stripping,<br />Integrity hashing, Linting, Type-checking,<br />Static analysis, Formatting, Test transformations,<br />Coverage instrumentation, Partial evaluation,<br />Serialization transforms ...</p>
+    </div>
+  </section>
+  <section>
+    <div style="padding:4rem">
+      <h1>😵‍💫🥴😖</h1>
+      <p style="text-align: left;"><span class="op02">Transpilation, Compilation, Downleveling, Polyfilling,<br />Shimming, Type stripping, Macro expansion,<br />Constant folding, Dead code dropping, Bundling,<br />Tree-shaking, Code splitting, Chunking,<br />Inlining small modules, Module format conversion,<br />Prebundling, Minification, Property mangling,<br />Scope hoisting, Environment variable inlining,<br />Pure function lifting, </span>Obfuscation<span class="op02">,<br />Source map generation, Secret stripping,<br />Integrity hashing, Linting, Type-checking,<br />Static analysis, Formatting, Test transformations,<br />Coverage instrumentation, Partial evaluation,<br />Serialization transforms ...</span></p>
+    </div>
+  </section>
+  <section> <!-- 21 -->
+    <pre><code><span class="keyword">const</span> <span class="variable">user</span> = {
+  name: <span class="string">"Krasimir"</span>,
+  yearOfBirth: 1984
+};
+<span class="keyword">function</span> hi(<span class="variable">who</span>) {
+  <span class="keyword">const</span> <span class="variable">age</span> = <span class="keyword">new</span> Date().getFullYear() - <span class="variable">who</span>.yearOfBirth;
+  console.log(
+    <span class="string">`Hey ${<span class="variable">who.name</span>}, you are ${<span class="variable">age</span>} years old.`</span>
+  );
+}
+hi(<span class="variable">user</span>);
+      </code>
+    </pre>
+  </section>
+  <section> <!-- 22 -->
+    <pre><code>const user={name:"Krasimir",<br />yearOfBirth:1984};function hi(who){<br />const age=new Date().getFullYear()<br />-who.yearOfBirth;console.log(<br />`Hey ${who.name}, you are ${age}<br />years old.`);}hi(user);</code></pre>
+  </section>
+  <section> <!-- 23 -->
+    <pre><code>const <span class="keyword">_0</span> = {
+  name: "Krasimir",
+  yearOfBirth: 1984
+};
+function <span class="keyword">_1</span>(<span class="keyword">_2</span>) {
+  const <span class="keyword">_3</span> = new Date().getFullYear() - <span class="keyword">_2</span>.yearOfBirth;
+  console.log(`Hey ${<span class="keyword">_2</span>.name}, you are ${<span class="keyword">_3</span>} years old.`);
+}
+<span class="keyword">_1</span>(<span class="keyword">_0</span>);</code></pre>
+  </section>
+  <section> <!-- 24 -->
+    <pre><code>const _0 = {
+  name: "Krasimir",
+  yearOfBirth: 1984
+};
+function _1(_2) {
+  const _3 = new Date().getFullYear()-_2.yearOfBirth;
+  console.log(<span class="string">"Hey "</span>+_2.name+<span class="string">", you are "</span>+_3+<span class="string">" years old."</span>);
+}
+_1(_0);</pre>
+  </section>
+  <section> <!-- 25 -->
+    <pre><code>function _s() {
+  return [<span class="string">"Krasimir"</span>,<span class="string">"Hey "</span>,<span class="string">", you are "</span>,<span class="string">" years old."</span>];
+}
+const _a = _s();
+const _0 = { name: <span class="keyword">_a[0]</span>, yearOfBirth: 1984 };
+function _1(_2) {
+  const _3 = new Date().getFullYear() - _2.yearOfBirth;
+  console.log(<span class="keyword">_a[1]</span> + _2.name + <span class="keyword">_a[2]</span> + _3 + <span class="keyword">_a[3]</span>);
+}
+_1(_0);</pre>
+  </section>
+  <section> <!-- 26 -->
+    <pre><code>function _s() {
+  return [<span class="string">"Krasimir"</span>,<span class="string">"Hey "</span>,<span class="string">", you are "</span>,<span class="string">" years old."</span>,<br /><span class="string">"name"</span>,<span class="string">"yearOfBirth"</span>,<span class="string">"getFullYear"</span>];
+}
+const <span class="keyword">_a</span> = _s();
+const _0 = { [<span class="keyword">_a[4]</span>]: <span class="keyword">_a[0]</span>,[<span class="keyword">_a[5]</span>]: 1984 };
+function _1(_2) {
+  const _3 = new Date()[<span class="keyword">_a[6]</span>]() - _2[<span class="keyword">_a[5]</span>];
+  console.log(<span class="keyword">_a[1]</span> + _2[<span class="keyword">_a[4]</span>] + <span class="keyword">_a[2]</span> + _3 + <span class="keyword">_a[3]</span>);
+}
+_1(_0);</pre>
+  </section>
+  <section> <!-- 27 -->
+    <pre><code>function _s() {
+  return ["Krasimir","Hey ",", you are "," years old.",<br />"name","yearOfBirth","getFullYear"];
+}
+const _a = _s();
+const _0 = { [<span class="keyword">_i(4)</span>]: <span class="keyword">_i(0)</span>,[<span class="keyword">_i(5)</span>]: 1984 };
+function _1(_2) {
+  const _3 = new Date()[<span class="keyword">_i(6)</span>]() - _2[<span class="keyword">_i(5)</span>];
+  console.log(<span class="keyword">_i(1)</span> + _2[<span class="keyword">_i(4)</span>] + <span class="keyword">_i(2)</span> + _3 + <span class="keyword">_i(3)</span>);
+}
+_1(_0);
+<span class="keyword">function _i(n) {
+  return _a[n];
+}</code></pre>
+  </section>
+  <section> <!-- 28-->
+    <pre><code><span class="op03">function _s() {
+  return </span><span class="keyword">[10,20392003,037,"Krasimir",0x22093090,"Hey ",<br />0x28109210,", you are ",829382,329030," years old.",<br />"name",0x329488,012,"yearOfBirth",302928492,"getFullYear"]</span><span class="op03">;
+}
+const _a = _s();
+const _0 = { [_i(4)]: _i(0),[_i(5)]: 1984 };
+function _1(_2) {
+  const _3 = new Date()[_i(6)]() - _2[_i(5)];
+  console.log(_i(1) + _2[_i(4)] + _i(2) + _3 + _i(3));
+}
+_1(_0);
+function _i(n) {
+  return _a[n];
+}</span></code></pre>
+  </section>
+  <section> <!-- 29 -->
+    <pre><code><span class="op03">function _s() {
+  return [10,20392003,037,"Krasimir",0x22093090,"Hey ",<br />0x28109210,", you are ",829382,329030," years old.",<br />"name",0x329488,012,"yearOfBirth",302928492,"getFullYear"];
+}
+</span><span class="keyword">function r(a){
+  let s=[];
+  for(let i in a)(typeof a[i]+"")[0]=="s"?s.push(a[i]):null;
+  return s;
+}</span><span class="op03">
+const _a = r(_s());
+const _0 = { [_i(4)]: _i(0),[_i(5)]: 1984 };
+function _1(_2) {
+  const _3 = new Date()[_i(6)]() - _2[_i(5)];
+  console.log(_i(1) + _2[_i(4)] + _i(2) + _3 + _i(3));
+}
+_1(_0);
+function _i(n) {
+  return _a[n];
+}</span></code></pre>
+  </section>
+  <section> <!-- 30 -->
+    <pre><code><span class="op03">function _s() {
+  return [10,20392003,037,"Krasimir",0x22093090,"Hey ",<br />0x28109210,", you are ",829382,329030," years old.",<br />"name",0x329488,012,"yearOfBirth",302928492,"getFullYear"];
+}
+function r(a){
+  let s=[];
+  for(let i in a)(</span><span class="keyword">typeof a[i]+"")[0]=="s"</span><span class="op03">?s.push(a[i]):null;
+  return s;
+}
+const _a = r(_s());
+const _0 = { [_i(4)]: _i(0),[_i(5)]: 1984 };
+function _1(_2) {
+  const _3 = new Date()[_i(6)]() - _2[_i(5)];
+  console.log(_i(1) + _2[_i(4)] + _i(2) + _3 + _i(3));
+}
+_1(_0);
+function _i(n) {
+  return _a[n];
+}</span></code></pre>
+  </section>
+  <section> <!-- 31 -->
+    <pre><code>function _s() {
+  return [10,20392003,037,"Krasimir",0x22093090,"Hey ",<br />0x28109210,", you are ",829382,329030," years old.",<br />"name",0x329488,012,"yearOfBirth",302928492,"getFullYear"];
+}
+function r(a){
+  let s=[];
+  for(let i in a)(typeof a[i]+"")[0]=="s"?s.push(a[i]):null;
+  return s;
+}
+const _a = r(_s());
+const _0 = { [_i(<span class="keyword">0x325</span>)]: _i(<span class="keyword">0x328</span>), [_i(<span class="keyword">0x324</span>)]: 1984 };
+function _1(_2) {
+  const _3 = new Date()[_i(<span class="keyword">0x322</span>)]() - _2[_i(<span class="keyword">0x324</span>)];
+  console.log(_i(<span class="keyword">0x327</span>) + _2[_i(<span class="keyword">0x325</span>)] + _i(<span class="keyword">0x327</span>) + _3 + _i(<span class="keyword">0x326</span>));
+}
+_1(_0);
+function _i(n) {
+  return _a[<span class="keyword">0x328</span>-n];
+}</code></pre>
+  </section>
+  <section> <!-- 32 -->
+    <pre><code>function _s(){return [10,20392003,037,"Krasimir",<br />0x22093090,"Hey ",0x28109210,", you are ",829382,<br />329030," years old.","name",0x329488,012,<br />"yearOfBirth",302928492,"getFullYear"];};<br />function r(a){let s=[];for(let i in a)<br />(typeof a[i]+"")[0]=="s"?s.push(a[i]):null;<br />return s;};const _a = r(_s());const _0 = { [<br />_i(0x325)]: _i(0x328), [_i(0x324)]: 1984 };<br />function _1(_2) {const _3 = new Date()<br />[_i(0x322)]() - _2[_i(0x324)];console.log(<br />_i(0x327)+_2[_i(0x325)]+_i(0x327)+_3+_i(0x326));};<br />_1(_0);function _i(n) {return _a[0x328-n];}</code></pre>
+  </section>
+  <section> <!-- 33 -->
+    <pre><code><span class="keyword">const</span> <span class="variable">user</span> = {
+  name: <span class="string">"Krasimir"</span>,
+  yearOfBirth: 1984
+};
+<span class="keyword">function</span> hi(<span class="variable">who</span>) {
+  <span class="keyword">const</span> <span class="variable">age</span> = <span class="keyword">new</span> Date().getFullYear() - <span class="variable">who</span>.yearOfBirth;
+  console.log(
+    <span class="string">`Hey ${<span class="variable">who.name</span>}, you are ${<span class="variable">age</span>} years old.`</span>
+  );
+}
+hi(<span class="variable">user</span>);
+      </code>
+    </pre>
+  </section>
+  <!-- ---------------------------------------------------------------------- obfuscation -->
+
+  <!-- ... -->
+  <section>
+    <h1><strike>JavaScript</strike> 👉 🫖</h1>
+  </section>
+  <section>
+    <div style="max-width:400px;padding: 3rem;">
+      <h1 style="text-align:left;padding: 0 0 1rem 0;">🫖 <em>Teapot</em></h1>
+      <p style="text-align:left;">
+      The teapot originated in China during the Yuan Dynasty (1279–1368), evolving from earlier ceramic wine ewers.
+      <small style="display: block; padding: 1rem 0 0 0; font-size: 0.8rem;">With the rise of loose-leaf tea brewing, Chinese potters—particularly in the region of Yixing, Jiangsu Province—began crafting small, unglazed clay pots that enhanced the flavor of tea through repeated use. These Yixing teapots became prized for their craftsmanship and ability to retain the tea’s aroma, setting the foundation for the modern concept of a teapot as both a functional and aesthetic object.</small>
+      </p>
+    </div>
+  </section>
+
+  <section class="no-dark">
+    <img src="./assets/imgs/teapot_original.jpg" />
+  </section>
+
+  <section class="no-dark">
+    <img src="./assets/imgs/teapot_gun.jpg" />
+  </section>
+
+  <section class="no-dark">
+    <img src="./assets/imgs/teapot_toilet.webp" />
+  </section>
+
+  <section class="no-dark">
+    <img src="./assets/imgs/teapot_toaster.jpg" />
+  </section>
+
+  <section class="no-dark">
+    <img src="./assets/imgs/teapot_with_timer.jpg" />
+  </section>
+
+  <section class="no-dark">
+    <img src="./assets/imgs/teapot_story_1.png" />
+  </section>
+
+  <section class="no-dark">
+    <img src="./assets/imgs/teapot_story_2.png" />
+  </section>
+  
+  <section>
+    <h1 style="margin-top:1rem;line-height: 2.5rem;">I ❤️ JavaScript &<br />Thank you!</h1>
+    <img src="./assets/imgs/contacts.png" class="b" style="width:200px;margin: 1rem auto;"/>
+  </section>
+  
+  <div id="progress"></div>
+
+  <script src="assets/js/fishing.js"></script>
+</body>
+</html>
